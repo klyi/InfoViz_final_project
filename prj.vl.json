@@ -153,7 +153,7 @@
 
         "hconcat": [{
 
-            "title":"Top Five Movie Distributors",
+            "title":"Top Ten Movie Distributors",
             "transform": [
                 {
                     "filter": {
@@ -167,7 +167,7 @@
                 },
                 {"aggregate": [{"op": "count", "as": "count"}], "groupby": ["distributor"]},
                 {"window": [{"op": "rank", "as": "rank"}], "sort": [{"field": "count", "order": "descending"}]},
-                {"filter": "datum.rank <= 5"}
+                {"filter": "datum.rank <= 10"}
             ],
         
             "params": [
@@ -232,8 +232,7 @@
                 "y": {"field": "mpaa_rating", 
                     "type": "nominal", 
                     "sort": "-x", 
-                    "title": "MPAA Rating",
-                    "scale": {"domain": ["R", "PG-13", "PG", "G"]}
+                    "title": "MPAA Rating"
                 },
         
                 "color": {
